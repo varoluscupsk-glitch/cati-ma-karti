@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Çatışma Kartı — Şema Terapi Ödevi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --ink: #0F0C0A;
+  --ink-60: rgba(15,12,10,0.6);
+  --ink-30: rgba(15,12,10,0.3);
+  --ink-10: rgba(15,12,10,0.08);
+  --parchment: #F5F0E8;
+  --parchment-dark: #EDE7D9;
+  --white: #FDFAF5;
+
+  --A: #1B3F7A;
+  --A-mid: #2E5FA8;
+  --A-soft: #D6E4F7;
+  --A-pale: #EDF4FD;
+  --B: #8B1A1A;
+  --B-mid: #B83232;
+  --B-soft: #F5D5D5;
+  --B-pale: #FDF0F0;
+
+  --gold: #7A5C00;
+  --gold-soft: #F5EAC8;
+  --green: #1A5C35;
+  --green-soft: #D3EDE0;
+  --purple: #4A2570;
+  --purple-soft: #E8DDF7;
+
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --r: 20px;
+  --shadow: 0 4px 24px rgba(15,12,10,0.09);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: var(--sans);
+  background: var(--parchment);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── PAPER TEXTURE ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(15,12,10,0.025) 28px),
+    url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.page-wrap { position: relative; z-index: 1; max-width: 540px; margin: 0 auto; }
+
+/* ─── TOPBAR ─── */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(245,240,232,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--ink-10);
+  padding: 14px 20px 12px;
+}
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-family: var(--serif); font-size: 20px; color: var(--ink); letter-spacing: -0.3px; }
+.logo em { font-style: italic; color: var(--A); }
+
+/* PARTNER TABS */
+.partner-tabs {
+  display: flex; gap: 6px;
+  background: var(--parchment-dark);
+  padding: 4px; border-radius: 14px;
+}
+.ptab {
+  padding: 7px 16px; border-radius: 10px; border: none;
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.25s; color: var(--ink-60);
+  background: transparent; display: flex; align-items: center; gap: 6px;
+}
+.ptab-dot { width: 7px; height: 7px; border-radius: 50%; }
+.ptab.on-A { background: var(--white); color: var(--A); box-shadow: 0 2px 8px rgba(27,63,122,0.15); }
+.ptab.on-B { background: var(--white); color: var(--B); box-shadow: 0 2px 8px rgba(139,26,26,0.15); }
+
+/* ─── HERO ─── */
+.hero {
+  margin: 0; padding: 32px 24px 28px;
+  background: linear-gradient(160deg, #0A1628 0%, #162240 55%, #1E0A0A 100%);
+  position: relative; overflow: hidden;
+}
+.hero-noise {
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='300' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-glow-A {
+  position: absolute; left: -60px; bottom: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(46,95,168,0.35) 0%, transparent 70%);
+}
+.hero-glow-B {
+  position: absolute; right: -60px; top: -30px;
+  width: 250px; height: 250px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,50,50,0.3) 0%, transparent 70%);
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-eyebrow {
+  font-family: var(--sans); font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+  margin-bottom: 10px; font-weight: 500;
+}
+.hero-title {
+  font-family: var(--serif); font-size: 30px;
+  color: white; line-height: 1.15; margin-bottom: 8px;
+}
+.hero-title em { font-style: italic; color: rgba(200,210,255,0.7); }
+.hero-sub { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+.hero-tags { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.hero-tag {
+  font-size: 11px; padding: 4px 12px; border-radius: 20px; font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.4);
+}
+
+/* ─── CONTENT ─── */
+.content { padding: 24px 20px 100px; }
+
+/* PROGRESS BAR */
+.progress-bar-wrap { margin-bottom: 24px; }
+.progress-bar-track {
+  height: 3px; background: var(--ink-10); border-radius: 2px; overflow: hidden; margin-bottom: 8px;
+}
+.progress-bar-fill { height: 100%; border-radius: 2px; transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+.fill-A { background: linear-gradient(90deg, var(--A), var(--A-mid)); }
+.fill-B { background: linear-gradient(90deg, var(--B), var(--B-mid)); }
+.progress-label { font-size: 12px; color: var(--ink-60); font-weight: 500; }
+.progress-label span { font-weight: 700; }
+
+/* STEP DOTS */
+.step-dots { display: flex; gap: 5px; margin-bottom: 20px; }
+.step-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-10); transition: all 0.3s; }
+.step-dot.done-A, .step-dot.cur-A { background: var(--A); }
+.step-dot.done-B, .step-dot.cur-B { background: var(--B); }
+.step-dot.cur-A, .step-dot.cur-B { width: 18px; border-radius: 3px; }
+
+/* STEP PANEL */
+.step { display: none; }
+.step.active { display: block; animation: stepIn 0.35s cubic-bezier(.4,0,.2,1); }
+@keyframes stepIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: none; } }
+
+/* STEP HEADER */
+.step-header { margin-bottom: 20px; }
+.step-num-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.step-badge {
+  width: 32px; height: 32px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; font-family: var(--serif);
+  color: white; flex-shrink: 0;
+}
+.badge-A { background: var(--A); }
+.badge-B { background: var(--B); }
+.step-title { font-family: var(--serif); font-size: 22px; color: var(--ink); line-height: 1.2; }
+.step-sub { font-size: 13px; color: var(--ink-60); line-height: 1.5; margin-left: 42px; }
+
+/* CARD */
+.card {
+  background: var(--white);
+  border-radius: var(--r); padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(15,12,10,0.05);
+  margin-bottom: 12px;
+}
+
+/* FIELD */
+.field { margin-bottom: 18px; }
+.field:last-child { margin-bottom: 0; }
+.field-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--ink-60);
+  margin-bottom: 8px; display: block;
+}
+.field-hint { font-size: 12px; color: var(--ink-30); margin-bottom: 8px; font-style: italic; }
+
+/* TEXTAREA */
+.ta {
+  width: 100%; border: 1.5px solid var(--ink-10);
+  border-radius: 14px; padding: 14px 16px;
+  font-family: var(--sans); font-size: 15px; color: var(--ink);
+  background: var(--parchment); resize: none;
+  outline: none; min-height: 80px; line-height: 1.6;
+  transition: border-color 0.2s;
+}
+.ta:focus { border-color: var(--A-mid); background: var(--white); }
+.ta-B:focus { border-color: var(--B-mid); }
+.ta::placeholder { color: var(--ink-30); font-style: italic; }
+
+/* CHIPS */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 9px 16px; border-radius: 50px;
+  border: 1.5px solid var(--ink-10); background: var(--parchment);
+  font-family: var(--sans); font-size: 13px; font-weight: 500;
+  cursor: pointer; color: var(--ink-60);
+  transition: all 0.18s; user-select: none;
+}
+.chip:active { transform: scale(0.94); }
+.chip.on-A { background: var(--A-pale); border-color: var(--A); color: var(--A); font-weight: 600; }
+.chip.on-B { background: var(--B-pale); border-color: var(--B); color: var(--B); font-weight: 600; }
+
+/* SCALE */
+.scale { display: flex; gap: 5px; }
+.sc {
+  flex: 1; padding: 11px 4px; border-radius: 12px;
+  border: 1.5px solid var(--ink-10); background: var(--parchment);
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  text-align: center; color: var(--ink-60);
+  font-family: var(--sans); transition: all 0.18s;
+}
+.sc.on-A { background: var(--A-pale); border-color: var(--A); color: var(--A); }
+.sc.on-B { background: var(--B-pale); border-color: var(--B); color: var(--B); }
+.scale-ends { display: flex; justify-content: space-between; margin-top: 5px; font-size: 10px; color: var(--ink-30); font-weight: 500; }
+
+/* INFO BOX */
+.info {
+  border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+  border-left: 3px solid;
+}
+.info-title { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+.info-body { font-size: 13px; line-height: 1.6; }
+.info.A { background: var(--A-pale); border-color: var(--A); }
+.info.A .info-title { color: var(--A); }
+.info.A .info-body { color: #1a3060; }
+.info.B { background: var(--B-pale); border-color: var(--B); }
+.info.B .info-title { color: var(--B); }
+.info.B .info-body { color: #601a1a; }
+.info.gold { background: var(--gold-soft); border-color: var(--gold); }
+.info.gold .info-title { color: var(--gold); }
+.info.gold .info-body { color: #4a3800; }
+.info.green { background: var(--green-soft); border-color: var(--green); }
+.info.green .info-title { color: var(--green); }
+.info.green .info-body { color: #1a4025; }
+.info.purple { background: var(--purple-soft); border-color: var(--purple); }
+.info.purple .info-title { color: var(--purple); }
+.info.purple .info-body { color: #2e1545; }
+
+/* BODY GRID */
+.body-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.body-cell {
+  background: var(--parchment); border-radius: 14px; padding: 12px 8px;
+  text-align: center; cursor: pointer; border: 1.5px solid transparent;
+  transition: all 0.18s; font-family: var(--sans);
+}
+.body-cell:active { transform: scale(0.94); }
+.body-emoji { font-size: 24px; display: block; margin-bottom: 4px; }
+.body-name { font-size: 11px; font-weight: 500; color: var(--ink-60); line-height: 1.3; }
+.body-cell.on-A { background: var(--A-pale); border-color: var(--A); }
+.body-cell.on-A .body-name { color: var(--A); }
+.body-cell.on-B { background: var(--B-pale); border-color: var(--B); }
+.body-cell.on-B .body-name { color: var(--B); }
+
+/* BUTTONS */
+.btn {
+  display: block; width: 100%; padding: 16px;
+  border-radius: 16px; font-size: 15px; font-weight: 700;
+  cursor: pointer; font-family: var(--sans); text-align: center;
+  border: none; transition: all 0.2s; letter-spacing: 0.2px;
+  margin-top: 10px;
+}
+.btn:active { transform: scale(0.98); }
+.btn-A { background: var(--A); color: white; box-shadow: 0 4px 16px rgba(27,63,122,0.3); }
+.btn-A:hover { background: var(--A-mid); }
+.btn-B { background: var(--B); color: white; box-shadow: 0 4px 16px rgba(139,26,26,0.3); }
+.btn-B:hover { background: var(--B-mid); }
+.btn-ghost { background: transparent; color: var(--ink-60); border: 1.5px solid var(--ink-10); box-shadow: none; }
+.btn-green { background: var(--green); color: white; box-shadow: 0 4px 16px rgba(26,92,53,0.25); }
+
+/* ─── DONE SCREEN ─── */
+.done-screen { text-align: center; padding: 12px 0 20px; }
+.done-icon { font-size: 56px; margin-bottom: 16px; display: block; }
+.done-title { font-family: var(--serif); font-size: 26px; color: var(--ink); margin-bottom: 6px; }
+.done-sub { font-size: 14px; color: var(--ink-60); line-height: 1.6; margin-bottom: 24px; }
+.done-partner-card {
+  border-radius: 18px; padding: 16px 20px;
+  margin-bottom: 10px; text-align: left;
+  display: flex; align-items: center; gap: 14px;
+}
+.done-partner-card.A { background: var(--A-pale); border: 1.5px solid var(--A-soft); }
+.done-partner-card.B { background: var(--B-pale); border: 1.5px solid var(--B-soft); }
+.done-partner-dot {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 800; color: white; flex-shrink: 0;
+}
+.dpdot-A { background: var(--A); }
+.dpdot-B { background: var(--B); }
+.done-partner-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.done-partner-status { font-size: 12px; }
+.status-done { color: var(--green); }
+.status-wait { color: var(--ink-60); }
+
+/* ─── SUMMARY ─── */
+.summary-hero {
+  background: linear-gradient(160deg, #0A1628, #162240 55%, #1E0A0A);
+  border-radius: 22px; padding: 24px; margin-bottom: 20px;
+  position: relative; overflow: hidden;
+}
+.summary-hero-noise {
+  position: absolute; inset: 0; opacity: 0.04;
+  background: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.summary-hero-inner { position: relative; z-index: 1; }
+.summary-hero-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
+.summary-hero-event { font-family: var(--serif); font-size: 20px; color: white; margin-bottom: 4px; line-height: 1.3; }
+.summary-hero-date { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+.summary-section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--ink-30);
+  margin-bottom: 10px; margin-top: 20px;
+}
+
+.col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.col2-card { border-radius: 18px; padding: 16px; }
+.col2-card.A { background: var(--A-pale); border: 1.5px solid var(--A-soft); }
+.col2-card.B { background: var(--B-pale); border: 1.5px solid var(--B-soft); }
+.col2-title { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+.col2-card.A .col2-title { color: var(--A); }
+.col2-card.B .col2-title { color: var(--B); }
+.col2-item { margin-bottom: 8px; }
+.col2-item:last-child { margin-bottom: 0; }
+.col2-key { font-size: 10px; color: var(--ink-30); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; font-weight: 600; }
+.col2-val { font-size: 13px; color: var(--ink); line-height: 1.4; font-weight: 500; }
+.col2-val.empty { color: var(--ink-30); font-style: italic; font-weight: 400; }
+
+.cycle-card {
+  background: var(--purple-soft); border: 1.5px solid rgba(74,37,112,0.2);
+  border-radius: 18px; padding: 18px; margin-bottom: 12px; text-align: center;
+}
+.cycle-card-title { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--purple); margin-bottom: 10px; }
+.cycle-arrow { font-size: 14px; color: var(--purple); line-height: 2; font-weight: 600; }
+.cycle-label { font-family: var(--serif); font-size: 18px; color: var(--ink); margin-top: 8px; font-style: italic; }
+
+.full-card {
+  background: var(--white); border-radius: 18px; padding: 18px;
+  box-shadow: var(--shadow); margin-bottom: 10px;
+  border: 1px solid var(--ink-10);
+}
+.full-card-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-30); margin-bottom: 8px; }
+.full-card-body { font-size: 14px; color: var(--ink); line-height: 1.6; }
+.full-card-body .a-voice { color: var(--A); font-weight: 600; font-size: 12px; margin-bottom: 3px; display: block; }
+.full-card-body .b-voice { color: var(--B); font-weight: 600; font-size: 12px; margin-bottom: 3px; display: block; margin-top: 10px; }
+.full-card-body .voice-text { color: var(--ink-60); font-style: italic; }
+
+/* ─── NAV TABS ─── */
+.nav-tabs {
+  display: flex; gap: 0;
+  background: var(--parchment-dark);
+  border-top: 1px solid var(--ink-10);
+  position: fixed; bottom: 0; left: 0; right: 0;
+  z-index: 100; padding-bottom: env(safe-area-inset-bottom,0);
+}
+.nav-tab {
+  flex: 1; padding: 12px 0 10px; border: none; background: none;
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  color: var(--ink-30); cursor: pointer; letter-spacing: 0.5px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  transition: color 0.2s;
+}
+.nav-tab-icon { font-size: 19px; }
+.nav-tab.active { color: var(--A); }
+.nav-tab.active-B { color: var(--B); }
+
+/* NAME OVERLAY */
+.name-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(15,12,10,0.65); backdrop-filter: blur(10px);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.name-sheet {
+  background: var(--white); border-radius: 28px 28px 0 0;
+  width: 100%; max-width: 540px; padding: 20px 24px 48px;
+  animation: sheetUp 0.35s cubic-bezier(.34,1.1,.64,1);
+}
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+.name-sheet-handle { width: 40px; height: 4px; background: var(--ink-10); border-radius: 2px; margin: 0 auto 20px; }
+.name-sheet-title { font-family: var(--serif); font-size: 22px; color: var(--ink); margin-bottom: 4px; }
+.name-sheet-sub { font-size: 13px; color: var(--ink-60); margin-bottom: 24px; }
+.name-fields { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.name-field { display: flex; align-items: center; gap: 12px; }
+.name-dot { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: white; flex-shrink: 0; }
+.name-dot-A { background: var(--A); }
+.name-dot-B { background: var(--B); }
+.name-input {
+  flex: 1; border: 1.5px solid var(--ink-10); border-radius: 12px;
+  padding: 13px 16px; font-family: var(--sans); font-size: 15px;
+  color: var(--ink); background: var(--parchment); outline: none;
+  transition: border-color 0.2s;
+}
+.name-input:focus { border-color: var(--A-mid); background: var(--white); }
+.name-input-B:focus { border-color: var(--B-mid); }
+.name-input::placeholder { color: var(--ink-30); font-style: italic; }
+
+/* CONFETTI */
+#cw { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+@keyframes fall { from { transform: translateY(-20px) rotate(0); opacity: 1; } to { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
+
+::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<!-- NAME OVERLAY -->
+<div class="name-overlay" id="name-overlay">
+  <div class="name-sheet">
+    <div class="name-sheet-handle"></div>
+    <div class="name-sheet-title">İsimlerinizi girin</div>
+    <div class="name-sheet-sub">Her partner kendi tarafını dolduracak. İsimler kartın her yerinde görünecek.</div>
+    <div class="name-fields">
+      <div class="name-field">
+        <div class="name-dot name-dot-A">A</div>
+        <input class="name-input" id="input-name-A" type="text" placeholder="Kişi A'nın adı" maxlength="30">
+      </div>
+      <div class="name-field">
+        <div class="name-dot name-dot-B">B</div>
+        <input class="name-input name-input-B" id="input-name-B" type="text" placeholder="Kişi B'nin adı" maxlength="30">
+      </div>
+    </div>
+    <button class="btn btn-A" onclick="saveNames()">Başla →</button>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo"><em>çatışma</em> kartı</div>
+    <div class="partner-tabs">
+      <button class="ptab on-A" id="ptab-A" onclick="switchPartner('A')">
+        <div class="ptab-dot" style="background:var(--A)"></div> <span id="tab-name-A">Kişi A</span>
+      </button>
+      <button class="ptab" id="ptab-B" onclick="switchPartner('B')">
+        <div class="ptab-dot" style="background:var(--B)"></div> <span id="tab-name-B">Kişi B</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="main-hero">
+  <div class="hero-noise"></div>
+  <div class="hero-glow-A"></div>
+  <div class="hero-glow-B"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Roediger · Çift Şema Terapisi</div>
+    <div class="hero-title">Mod Döngüsü<br><em>Çatışma Kartı</em></div>
+    <div class="hero-sub">Her partner kendi tarafını ayrı doldurun.<br>Sonunda döngünüzü birlikte görün.</div>
+    <div class="hero-tags">
+      <span class="hero-tag">🎭 Sahne önü / arkası</span>
+      <span class="hero-tag">🔍 Karşılanmayan ihtiyaç</span>
+      <span class="hero-tag">🧒 Çocukluk bağlantısı</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+  <!-- Tabs -->
+  <div style="display:flex;gap:8px;margin-bottom:20px">
+    <button class="view-btn" id="vbtn-form" onclick="setView('form')"
+      style="flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--A);background:var(--A-pale);color:var(--A);font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer">
+      ✏️ Ödevi Doldur
+    </button>
+    <button class="view-btn" id="vbtn-summary" onclick="setView('summary')"
+      style="flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--ink-10);background:var(--parchment);color:var(--ink-60);font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer">
+      👁 Birlikte Gör
+    </button>
+  </div>
+
+  <!-- ═══ FORM VIEW ═══ -->
+  <div id="view-form">
+    <!-- Progress -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill fill-A" id="prog-fill" style="width:0%"></div>
+      </div>
+      <div class="progress-label" id="prog-label">Adım <span id="step-cur">1</span> / 6</div>
+    </div>
+    <div class="step-dots" id="step-dots"></div>
+
+    <!-- STEP 1: Olay -->
+    <div class="step active" id="step-1">
+      <div class="step-header">
+        <div class="step-num-row">
+          <div class="step-badge badge-A" id="sbadge-1">1</div>
+          <div class="step-title">Ne Oldu?</div>
+        </div>
+        <div class="step-sub">Tetikleyen olayı kısaca tanımlayın</div>
+      </div>
+      <div class="card">
+        <div class="field">
+          <label class="field-label">Durumu anlat</label>
+          <div class="field-hint">Örnek: "Partnerim habersiz eve geç geldi"</div>
+          <textarea class="ta" id="f-event" rows="3"
+            placeholder="Partnerim eve geç geldi ve önceden haber vermedi…"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">Bu olay ne zaman yaşandı?</label>
+          <div class="chips" id="chips-when">
+            <button class="chip" onclick="oneChip(this,'chips-when')">Bugün</button>
+            <button class="chip" onclick="oneChip(this,'chips-when')">Dün</button>
+            <button class="chip" onclick="oneChip(this,'chips-when')">Bu hafta</button>
+            <button class="chip" onclick="oneChip(this,'chips-when')">Sık tekrar ediyor</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Tepkinin yoğunluğu (0 = hiç, 10 = çok yoğun)</label>
+          <div class="scale" id="scale-intensity">
+            <button class="sc" onclick="oneScale(this,'scale-intensity')">0</button>
+            <button class="sc" onclick="oneScale(this,'scale-intensity')">2</button>
+            <button class="sc" onclick="oneScale(this,'scale-intensity')">4</button>
+            <button class="sc" onclick="oneScale(this,'scale-intensity')">6</button>
+            <button class="sc" onclick="oneScale(this,'scale-intensity')">8</button>
+            <button class="sc" onclick="oneScale(this,'scale-intensity')">10</button>
+          </div>
+          <div class="scale-ends"><span>Hiç etkilenmedim</span><span>Çok yoğundu</span></div>
+        </div>
+      </div>
+      <button class="btn btn-A" id="next-1" onclick="goNext(1)">Devam et →</button>
+    </div>
+
+    <!-- STEP 2: Sahne Önü -->
+    <div class="step" id="step-2">
+      <div class="step-header">
+        <div class="step-num-row">
+          <div class="step-badge badge-A" id="sbadge-2">2</div>
+          <div class="step-title">🎭 Sahne Önü</div>
+        </div>
+        <div class="step-sub">Anlık, otomatik tepkin — dışarıdan görünen</div>
+      </div>
+      <div class="info gold">
+        <div class="info-title">💡 Sahne önü nedir?</div>
+        <div class="info-body">Başa çıkma modunun yüzeyi. Saldırmak, kaçmak ya da uyum sağlamak gibi tepkiler. Altında ne olduğunu henüz bilmiyoruz.</div>
+      </div>
+      <div class="card">
+        <div class="field">
+          <label class="field-label">O anda ne hissettin?</label>
+          <div class="chips" id="chips-duygu">
+            <button class="chip" onclick="multiChip(this)">😨 Korku</button>
+            <button class="chip" onclick="multiChip(this)">😢 Üzüntü</button>
+            <button class="chip" onclick="multiChip(this)">😠 Öfke</button>
+            <button class="chip" onclick="multiChip(this)">🤢 İğrenme</button>
+            <button class="chip" onclick="multiChip(this)">😰 Kaygı</button>
+            <button class="chip" onclick="multiChip(this)">😶 Uyuşma / Donma</button>
+            <button class="chip" onclick="multiChip(this)">😔 Çaresizlik</button>
+            <button class="chip" onclick="multiChip(this)">🥺 Hayal kırıklığı</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Bedeninde nerede hissettin?</label>
+          <div class="body-grid" id="body-grid">
+            <button class="body-cell" onclick="toggleBody(this)"><span class="body-emoji">💓</span><div class="body-name">Göğüs sıkışması</div></button>
+            <button class="body-cell" onclick="toggleBody(this)"><span class="body-emoji">🤢</span><div class="body-name">Mide burulma</div></button>
+            <button class="body-cell" onclick="toggleBody(this)"><span class="body-emoji">🥵</span><div class="body-name">Yüz / boyun ısınma</div></button>
+            <button class="body-cell" onclick="toggleBody(this)"><span class="body-emoji">🥶</span><div class="body-name">Donup kalma</div></button>
+            <button class="body-cell" onclick="toggleBody(this)"><span class="body-emoji">😤</span><div class="body-name">Nefes tutma</div></button>
+            <button class="body-cell" onclick="toggleBody(this)"><span class="body-emoji">🦵</span><div class="body-name">Titreme / huzursuzluk</div></button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">İlk geçen düşünce ne oldu?</label>
+          <textarea class="ta" id="f-thought" rows="2"
+            placeholder='"Beni umursamıyor" / "Her zaman böyle" / "Değer vermiyorum"…'></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">Ne yaptın? (sahne önü davranışı)</label>
+          <textarea class="ta" id="f-behavior" rows="2"
+            placeholder="Bağırdım / sessizleştim / konuyu kapattım / odaya çekildim…"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">Hangi başa çıkma moduna girdin?</label>
+          <div class="chips" id="chips-coping">
+            <button class="chip" onclick="oneChip(this,'chips-coping')">⚔️ Baskın / Saldırgan</button>
+            <button class="chip" onclick="oneChip(this,'chips-coping')">🚶 Çekilme / Kaçınma</button>
+            <button class="chip" onclick="oneChip(this,'chips-coping')">🤝 Teslim / Uyum</button>
+            <button class="chip" onclick="oneChip(this,'chips-coping')">🔀 Karışık tepki</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-A" id="next-2" onclick="goNext(2)">Devam et →</button>
+      <button class="btn btn-ghost" onclick="goPrev(2)">← Geri</button>
+    </div>
+
+    <!-- STEP 3: Sahne Arkası -->
+    <div class="step" id="step-3">
+      <div class="step-header">
+        <div class="step-num-row">
+          <div class="step-badge badge-A" id="sbadge-3">3</div>
+          <div class="step-title">🔍 Sahne Arkası</div>
+        </div>
+        <div class="step-sub">Asıl ihtiyaç — dışarıdan görünmeyen kısım</div>
+      </div>
+      <div class="info purple">
+        <div class="info-title">💡 Sahne arkası nedir?</div>
+        <div class="info-body">Başa çıkma modunun altında karşılanmamış ihtiyaç gizlidir. Öfke görünür ama asıl olan: "beni gör, bağlanmak istiyorum." Çekilme görünür ama asıl olan: "saygım zedeleniyor, sınır koymam lazım."</div>
+      </div>
+      <div class="card">
+        <div class="field">
+          <label class="field-label">Sahne arkasında hangi mod öne çıktı?</label>
+          <div class="chips" id="chips-backmod">
+            <button class="chip" onclick="oneChip(this,'chips-backmod')">😢 Savunmasız Çocuk</button>
+            <button class="chip" onclick="oneChip(this,'chips-backmod')">😠 Öfkeli / Dürtüsel Çocuk</button>
+            <button class="chip" onclick="oneChip(this,'chips-backmod')">😤 Cezalandırıcı Ebeveyn</button>
+            <button class="chip" onclick="oneChip(this,'chips-backmod')">📋 Talepkâr Ebeveyn</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Hangi ayağa bastın?</label>
+          <div class="chips" id="chips-leg">
+            <button class="chip" onclick="oneChip(this,'chips-leg')">🔵 Bağlanma — yakınlık, güvenlik, ait olma</button>
+            <button class="chip" onclick="oneChip(this,'chips-leg')">🔴 Özerklik — saygı, sınır, bağımsızlık</button>
+            <button class="chip" onclick="oneChip(this,'chips-leg')">⚖️ Her ikisi de</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Hangi temel ihtiyacın karşılanmadı?</label>
+          <div class="chips" id="chips-need">
+            <button class="chip" onclick="multiChip(this)">🤝 Bağlantı</button>
+            <button class="chip" onclick="multiChip(this)">🛡️ Güvenlik</button>
+            <button class="chip" onclick="multiChip(this)">👁️ Görülme / Değer</button>
+            <button class="chip" onclick="multiChip(this)">💬 Duyulma</button>
+            <button class="chip" onclick="multiChip(this)">🙏 Saygı</button>
+            <button class="chip" onclick="multiChip(this)">🔓 Özerklik</button>
+            <button class="chip" onclick="multiChip(this)">❤️ Sevilme</button>
+            <button class="chip" onclick="multiChip(this)">🌿 Rahatlama</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Aslında ne istiyordun?</label>
+          <div class="field-hint">Sahne önündeki tepkinin altındaki gerçek istek neydi?</div>
+          <textarea class="ta" id="f-real-need" rows="3"
+            placeholder='"Benim için önemli olduğunu hissettirmeni istedim. Sadece bir mesaj yeterliydi."'></textarea>
+        </div>
+      </div>
+      <button class="btn btn-A" id="next-3" onclick="goNext(3)">Devam et →</button>
+      <button class="btn btn-ghost" onclick="goPrev(3)">← Geri</button>
+    </div>
+
+    <!-- STEP 4: Geçmiş Bağlantısı -->
+    <div class="step" id="step-4">
+      <div class="step-header">
+        <div class="step-num-row">
+          <div class="step-badge badge-A" id="sbadge-4">4</div>
+          <div class="step-title">🧒 Geçmişle Bağlantı</div>
+        </div>
+        <div class="step-sub">Bu tepkinin çocukluğunla ilişkisi</div>
+      </div>
+      <div class="info gold">
+        <div class="info-title">💡 Neden geçmiş?</div>
+        <div class="info-body">Şemalar çocuklukta karşılanmamış ihtiyaçlardan doğar. Bugünkü yoğun tepkinin bir kısmı aslında o döneme ait. Bunu fark etmek döngüyü yumuşatır.</div>
+      </div>
+      <div class="card">
+        <div class="field">
+          <label class="field-label">Bu duygu sana neyi hatırlattı?</label>
+          <div class="field-hint">Çocukluğunda benzer bir şey yaşadın mı?</div>
+          <textarea class="ta" id="f-past" rows="3"
+            placeholder="Babam hiç söylemeden gecikir, ben beklerken çok korkardım… / Annem beni görmezden gelirdi, aynı his geldi…"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">O dönemde bu duyguyu kim/ne tetiklerdi?</label>
+          <div class="chips" id="chips-who">
+            <button class="chip" onclick="multiChip(this)">👨 Baba</button>
+            <button class="chip" onclick="multiChip(this)">👩 Anne</button>
+            <button class="chip" onclick="multiChip(this)">👫 Kardeş</button>
+            <button class="chip" onclick="multiChip(this)">🏫 Okul ortamı</button>
+            <button class="chip" onclick="multiChip(this)">❤️ Eski ilişki</button>
+            <button class="chip" onclick="multiChip(this)">🤷 Bilmiyorum / hatırlamıyorum</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Bu anın yoğunluğu ne kadarı geçmişe ait?</label>
+          <div class="scale" id="scale-past">
+            <button class="sc" onclick="oneScale(this,'scale-past')" data-v="Tümü bugün">Tümü<br>bugün</button>
+            <button class="sc" onclick="oneScale(this,'scale-past')" data-v="Çoğu bugün">Çoğu<br>bugün</button>
+            <button class="sc" onclick="oneScale(this,'scale-past')" data-v="Yarı yarıya">Yarı<br>yarıya</button>
+            <button class="sc" onclick="oneScale(this,'scale-past')" data-v="Çoğu geçmiş">Çoğu<br>geçmiş</button>
+            <button class="sc" onclick="oneScale(this,'scale-past')" data-v="Tümü geçmiş">Tümü<br>geçmiş</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-A" id="next-4" onclick="goNext(4)">Devam et →</button>
+      <button class="btn btn-ghost" onclick="goPrev(4)">← Geri</button>
+    </div>
+
+    <!-- STEP 5: Sağlıklı Yetişkin -->
+    <div class="step" id="step-5">
+      <div class="step-header">
+        <div class="step-num-row">
+          <div class="step-badge badge-A" id="sbadge-5">5</div>
+          <div class="step-title">🌱 Sağlıklı Yetişkin</div>
+        </div>
+        <div class="step-sub">Döngüyü kıran tepki</div>
+      </div>
+      <div class="info green">
+        <div class="info-title">🌱 Sağlıklı Yetişkin ne yapar?</div>
+        <div class="info-body">Tetiklendiğini fark eder. Döngüyü durdurur. İhtiyacını saldırmadan, doğrudan ifade eder. Partnerin arkasını da merak eder.</div>
+      </div>
+      <div class="card">
+        <div class="field">
+          <label class="field-label">O anda Sağlıklı Yetişkin olarak ne yapabilirdin?</label>
+          <textarea class="ta" id="f-healthy" rows="3"
+            placeholder='"Şu an tetiklendim, konuşabilir miyiz?" diyebilirdim. İhtiyacımı anlatabilirdim…'></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">Partnerine iletmek istediğin asıl mesaj</label>
+          <div class="field-hint">Sahne önündeki tepki değil, gerçek duygu ve ihtiyaç</div>
+          <textarea class="ta" id="f-message" rows="3"
+            placeholder='"Benim için önemli olduğunu hissettirmeni istiyorum. Eve geç kalırsan haber versen yeterli."'></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">Bir dahaki benzer durumda ne yapacaksın?</label>
+          <div class="chips" id="chips-plan">
+            <button class="chip" onclick="multiChip(this)">⏸️ Timeout isteyeceğim</button>
+            <button class="chip" onclick="multiChip(this)">💬 İhtiyacımı net söyleyeceğim</button>
+            <button class="chip" onclick="multiChip(this)">🧘 Nefes alıp bekleyeceğim</button>
+            <button class="chip" onclick="multiChip(this)">👶 "Tetiklendim" diyeceğim</button>
+            <button class="chip" onclick="multiChip(this)">🔄 Döngüyü adlandıracağız</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-A" id="next-5" onclick="goNext(5)">Tamamla ✓</button>
+      <button class="btn btn-ghost" onclick="goPrev(5)">← Geri</button>
+    </div>
+
+    <!-- STEP 6: Bitti -->
+    <div class="step" id="step-6">
+      <div class="done-screen">
+        <span class="done-icon" id="done-icon">✅</span>
+        <div class="done-title" id="done-title">Formunuz tamamlandı!</div>
+        <div class="done-sub" id="done-sub">Diğer partner de kendi tarafını doldursun,<br>sonra birlikte "Birlikte Gör"e geçin.</div>
+
+        <div class="done-partner-card A">
+          <div class="done-partner-dot dpdot-A">A</div>
+          <div>
+            <div class="done-partner-name" id="done-name-A">Kişi A</div>
+            <div class="done-partner-status" id="done-status-A">⏳ Bekleniyor</div>
+          </div>
+        </div>
+        <div class="done-partner-card B">
+          <div class="done-partner-dot dpdot-B">B</div>
+          <div>
+            <div class="done-partner-name" id="done-name-B">Kişi B</div>
+            <div class="done-partner-status" id="done-status-B">⏳ Bekleniyor</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-ghost" id="switch-btn" onclick="switchToOther()">Diğer Partnere Geç →</button>
+      <button class="btn btn-green" style="margin-top:8px" onclick="setView('summary')">👁 Birlikte Görüntüle</button>
+    </div>
+
+  </div><!-- /view-form -->
+
+  <!-- ═══ SUMMARY VIEW ═══ -->
+  <div id="view-summary" style="display:none">
+
+    <div class="summary-hero">
+      <div class="summary-hero-noise"></div>
+      <div class="summary-hero-inner">
+        <div class="summary-hero-label">Mod Döngüsü Çatışma Kartı</div>
+        <div class="summary-hero-event" id="s-event">Olay henüz girilmedi</div>
+        <div class="summary-hero-date" id="s-when"></div>
+      </div>
+    </div>
+
+    <!-- Sahne Önü -->
+    <div class="summary-section-label">🎭 Sahne Önü</div>
+    <div class="col2">
+      <div class="col2-card A">
+        <div class="col2-title" id="s-title-A1">🔵 Kişi A</div>
+        <div class="col2-item"><div class="col2-key">Duygu</div><div class="col2-val" id="s-A-duygu">—</div></div>
+        <div class="col2-item"><div class="col2-key">Beden</div><div class="col2-val" id="s-A-body">—</div></div>
+        <div class="col2-item"><div class="col2-key">Mod</div><div class="col2-val" id="s-A-coping">—</div></div>
+      </div>
+      <div class="col2-card B">
+        <div class="col2-title" id="s-title-B1">🔴 Kişi B</div>
+        <div class="col2-item"><div class="col2-key">Duygu</div><div class="col2-val" id="s-B-duygu">—</div></div>
+        <div class="col2-item"><div class="col2-key">Beden</div><div class="col2-val" id="s-B-body">—</div></div>
+        <div class="col2-item"><div class="col2-key">Mod</div><div class="col2-val" id="s-B-coping">—</div></div>
+      </div>
+    </div>
+
+    <!-- Döngü Dinamiği -->
+    <div class="cycle-card" id="cycle-card">
+      <div class="cycle-card-title">🔄 Döngünüz</div>
+      <div class="cycle-arrow" id="cycle-arrow">A: — → B: —</div>
+      <div class="cycle-label" id="cycle-label">Her iki taraf da doldurulunca döngü görünecek</div>
+    </div>
+
+    <!-- Sahne Arkası -->
+    <div class="summary-section-label">🔍 Sahne Arkası</div>
+    <div class="col2">
+      <div class="col2-card A">
+        <div class="col2-title" id="s-title-A2">🔵 Kişi A</div>
+        <div class="col2-item"><div class="col2-key">Arka mod</div><div class="col2-val" id="s-A-backmod">—</div></div>
+        <div class="col2-item"><div class="col2-key">Ayak</div><div class="col2-val" id="s-A-leg">—</div></div>
+        <div class="col2-item"><div class="col2-key">Karşılanmayan ihtiyaç</div><div class="col2-val" id="s-A-need">—</div></div>
+      </div>
+      <div class="col2-card B">
+        <div class="col2-title" id="s-title-B2">🔴 Kişi B</div>
+        <div class="col2-item"><div class="col2-key">Arka mod</div><div class="col2-val" id="s-B-backmod">—</div></div>
+        <div class="col2-item"><div class="col2-key">Ayak</div><div class="col2-val" id="s-B-leg">—</div></div>
+        <div class="col2-item"><div class="col2-key">Karşılanmayan ihtiyaç</div><div class="col2-val" id="s-B-need">—</div></div>
+      </div>
+    </div>
+
+    <!-- Aslında İstenen -->
+    <div class="full-card">
+      <div class="full-card-label">💬 Aslında İstedikleriniz</div>
+      <div class="full-card-body">
+        <span class="a-voice" id="s-voice-A1">Kişi A</span>
+        <span class="voice-text" id="s-A-real">Henüz doldurulmadı</span>
+        <span class="b-voice" id="s-voice-B1">Kişi B</span>
+        <span class="voice-text" id="s-B-real">Henüz doldurulmadı</span>
+      </div>
+    </div>
+
+    <!-- Geçmiş Bağlantısı -->
+    <div class="summary-section-label">🧒 Geçmişle Bağlantı</div>
+    <div class="col2">
+      <div class="col2-card A">
+        <div class="col2-title" id="s-title-A3">🔵 Kişi A</div>
+        <div class="col2-item"><div class="col2-val" id="s-A-past">—</div></div>
+        <div class="col2-item"><div class="col2-key">Kaynak</div><div class="col2-val" id="s-A-who">—</div></div>
+        <div class="col2-item"><div class="col2-key">Geçmişe ait oran</div><div class="col2-val" id="s-A-ratio">—</div></div>
+      </div>
+      <div class="col2-card B">
+        <div class="col2-title" id="s-title-B3">🔴 Kişi B</div>
+        <div class="col2-item"><div class="col2-val" id="s-B-past">—</div></div>
+        <div class="col2-item"><div class="col2-key">Kaynak</div><div class="col2-val" id="s-B-who">—</div></div>
+        <div class="col2-item"><div class="col2-key">Geçmişe ait oran</div><div class="col2-val" id="s-B-ratio">—</div></div>
+      </div>
+    </div>
+
+    <!-- Sağlıklı Yetişkin -->
+    <div class="full-card">
+      <div class="full-card-label">🌱 Sağlıklı Yetişkin Tepkisi</div>
+      <div class="full-card-body">
+        <span class="a-voice" id="s-voice-A2">Kişi A</span>
+        <span class="voice-text" id="s-A-healthy">Henüz doldurulmadı</span>
+        <span class="b-voice" id="s-voice-B2">Kişi B</span>
+        <span class="voice-text" id="s-B-healthy">Henüz doldurulmadı</span>
+      </div>
+    </div>
+
+    <!-- Birbirine Mesaj -->
+    <div class="full-card" style="border:1.5px solid rgba(26,92,53,0.25);background:var(--green-soft)">
+      <div class="full-card-label" style="color:var(--green)">💌 Birbirinize İletmek İstedikleriniz</div>
+      <div class="full-card-body">
+        <span class="a-voice" style="color:var(--A)" id="s-voice-A3">Kişi A'dan</span>
+        <span class="voice-text" id="s-A-message">Henüz doldurulmadı</span>
+        <span class="b-voice" style="color:var(--B)" id="s-voice-B3">Kişi B'den</span>
+        <span class="voice-text" id="s-B-message">Henüz doldurulmadı</span>
+      </div>
+    </div>
+
+    <div class="info green" style="margin-top:4px">
+      <div class="info-title">🌱 Unutmayın</div>
+      <div class="info-body">Döngü ortak düşmanınız — birbiriniz değil. Her iki tarafın karşılanmamış ihtiyaçları meşru. Sağlıklı Yetişkin her ikisini de görebilir.</div>
+    </div>
+
+    <button class="btn btn-ghost" style="margin-top:8px" onclick="setView('form')">← Forma Dön</button>
+  </div><!-- /view-summary -->
+
+</div><!-- /content -->
+
+<!-- NAV -->
+<div class="nav-tabs">
+  <button class="nav-tab active" id="nav-form" onclick="setView('form')">
+    <span class="nav-tab-icon">✏️</span>Doldur
+  </button>
+  <button class="nav-tab" id="nav-summary" onclick="setView('summary')">
+    <span class="nav-tab-icon">👁</span>Birlikte Gör
+  </button>
+</div>
+
+</div><!-- /page-wrap -->
+<div id="cw"></div>
+
+<script>
+// ── NAMES ──
+const names = { A: 'Kişi A', B: 'Kişi B' };
+
+function saveNames() {
+  const nA = document.getElementById('input-name-A').value.trim();
+  const nB = document.getElementById('input-name-B').value.trim();
+  names.A = nA || 'Kişi A';
+  names.B = nB || 'Kişi B';
+  document.getElementById('name-overlay').style.display = 'none';
+  updateAllNames();
+}
+
+function updateAllNames() {
+  const A = names.A, B = names.B;
+  // Tabs
+  document.getElementById('tab-name-A').textContent = A;
+  document.getElementById('tab-name-B').textContent = B;
+  // Done screen
+  document.getElementById('done-name-A').textContent = A;
+  document.getElementById('done-name-B').textContent = B;
+  // Summary titles
+  ['1','2','3'].forEach(n => {
+    const elA = document.getElementById(`s-title-A${n}`);
+    const elB = document.getElementById(`s-title-B${n}`);
+    if (elA) elA.textContent = `🔵 ${A}`;
+    if (elB) elB.textContent = `🔴 ${B}`;
+  });
+  // Voice spans
+  ['1','2'].forEach(n => {
+    const vA = document.getElementById(`s-voice-A${n}`);
+    const vB = document.getElementById(`s-voice-B${n}`);
+    if (vA) vA.textContent = A;
+    if (vB) vB.textContent = B;
+  });
+  const vA3 = document.getElementById('s-voice-A3');
+  const vB3 = document.getElementById('s-voice-B3');
+  if (vA3) vA3.textContent = `${A}'dan`;
+  if (vB3) vB3.textContent = `${B}'den`;
+}
+
+// ── STATE ──
+let P = 'A'; // current partner
+const STEPS = 6;
+
+const D = {
+  A: { event:'', when:'', intensity:'', duygu:[], body:[], thought:'', behavior:'', coping:'', backmod:'', leg:'', need:[], realNeed:'', past:'', who:[], pastRatio:'', healthy:'', message:'', plan:[], done:false, step:1 },
+  B: { event:'', when:'', intensity:'', duygu:[], body:[], thought:'', behavior:'', coping:'', backmod:'', leg:'', need:[], realNeed:'', past:'', who:[], pastRatio:'', healthy:'', message:'', plan:[], done:false, step:1 }
+};
+
+// ── PARTNER SWITCH ──
+function switchPartner(p) {
+  saveCurrentStep();
+  P = p;
+  document.getElementById('ptab-A').className = 'ptab' + (p==='A'?' on-A':'');
+  document.getElementById('ptab-B').className = 'ptab' + (p==='B'?' on-B':'');
+
+  // Update button colors
+  ['btn-A','btn-B'].forEach(id => {
+    const btn = document.querySelector(`.btn.${id}`);
+  });
+  document.querySelectorAll('.btn-A').forEach(b => b.className = b.className.replace('btn-B','btn-A'));
+
+  // Recolor step badges, buttons, textareas
+  recolor();
+  restoreStep(D[p].step);
+  updateDots();
+  updateProgress();
+  setView('form');
+}
+
+function recolor() {
+  const c = P==='A' ? 'A' : 'B';
+  const o = P==='A' ? 'B' : 'A';
+
+  // Progress fill
+  const pf = document.getElementById('prog-fill');
+  pf.className = `progress-bar-fill fill-${c}`;
+
+  // Step badges
+  for (let i=1;i<=5;i++) {
+    const b = document.getElementById(`sbadge-${i}`);
+    if (b) { b.className = `step-badge badge-${c}`; }
+  }
+
+  // Next buttons
+  for (let i=1;i<=5;i++) {
+    const b = document.getElementById(`next-${i}`);
+    if (b) { b.className = `btn btn-${c}`; }
+  }
+
+  // Textareas
+  document.querySelectorAll('.ta').forEach(ta => {
+    ta.classList.remove('ta-A','ta-B');
+    ta.classList.add(`ta-${c}`);
+  });
+
+  // Nav active tab
+  document.getElementById('nav-form').className = `nav-tab active${c==='B'?'-B':''}`;
+}
+
+// ── STEPS ──
+function goNext(n) {
+  saveCurrentStep();
+  if (n === 5) {
+    D[P].done = true;
+    D[P].step = 6;
+    showStep(6);
+    updateDone();
+    confetti();
+  } else {
+    D[P].step = n + 1;
+    showStep(n + 1);
+  }
+  updateDots();
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goPrev(n) {
+  saveCurrentStep();
+  D[P].step = n - 1;
+  showStep(n - 1);
+  updateDots();
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showStep(n) {
+  for (let i=1;i<=6;i++) {
+    const el = document.getElementById(`step-${i}`);
+    if (el) el.className = `step${i===n?' active':''}`;
+  }
+}
+
+function restoreStep(n) {
+  showStep(n || 1);
+  const d = D[P];
+
+  // Textareas
+  const map = [
+    ['f-event', 'event'], ['f-thought','thought'], ['f-behavior','behavior'],
+    ['f-real-need','realNeed'], ['f-past','past'], ['f-healthy','healthy'], ['f-message','message']
+  ];
+  map.forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = d[key] || '';
+  });
+
+  // Clear all chips/scales/body
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('on-A','on-B'));
+  document.querySelectorAll('.sc').forEach(s => s.classList.remove('on-A','on-B'));
+  document.querySelectorAll('.body-cell').forEach(b => b.classList.remove('on-A','on-B'));
+
+  // Restore chips
+  restoreChips('chips-when', d.when ? [d.when] : [], false);
+  restoreChips('chips-duygu', d.duygu, true);
+  restoreChips('chips-coping', d.coping ? [d.coping] : [], false);
+  restoreChips('chips-backmod', d.backmod ? [d.backmod] : [], false);
+  restoreChips('chips-leg', d.leg ? [d.leg] : [], false);
+  restoreChips('chips-need', d.need, true);
+  restoreChips('chips-who', d.who, true);
+  restoreChips('chips-plan', d.plan, true);
+
+  // Restore scale
+  restoreScale('scale-intensity', d.intensity);
+  restoreScale('scale-past', d.pastRatio);
+
+  // Restore body
+  document.querySelectorAll('.body-cell').forEach(cell => {
+    const name = cell.querySelector('.body-name')?.textContent.trim();
+    if (d.body.includes(name)) cell.classList.add(`on-${P}`);
+  });
+}
+
+function restoreChips(containerId, vals, multi) {
+  if (!vals || !vals.length) return;
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.querySelectorAll('.chip').forEach(c => {
+    if (vals.includes(c.textContent.trim())) c.classList.add(`on-${P}`);
+  });
+}
+
+function restoreScale(scaleId, val) {
+  if (!val) return;
+  const container = document.getElementById(scaleId);
+  if (!container) return;
+  container.querySelectorAll('.sc').forEach(s => {
+    const v = s.dataset.v || s.textContent.replace(/\n/g,' ').trim();
+    if (v === val || s.textContent.trim() === val) s.classList.add(`on-${P}`);
+  });
+}
+
+// ── SAVE ──
+function saveCurrentStep() {
+  const d = D[P];
+  const step = d.step;
+
+  if (step === 1) {
+    d.event = document.getElementById('f-event')?.value || '';
+    d.when = selOne('chips-when');
+    d.intensity = selScale('scale-intensity');
+  } else if (step === 2) {
+    d.duygu = selMulti('chips-duygu');
+    d.body = selBody();
+    d.thought = document.getElementById('f-thought')?.value || '';
+    d.behavior = document.getElementById('f-behavior')?.value || '';
+    d.coping = selOne('chips-coping');
+  } else if (step === 3) {
+    d.backmod = selOne('chips-backmod');
+    d.leg = selOne('chips-leg');
+    d.need = selMulti('chips-need');
+    d.realNeed = document.getElementById('f-real-need')?.value || '';
+  } else if (step === 4) {
+    d.past = document.getElementById('f-past')?.value || '';
+    d.who = selMulti('chips-who');
+    d.pastRatio = selScale('scale-past');
+  } else if (step === 5) {
+    d.healthy = document.getElementById('f-healthy')?.value || '';
+    d.message = document.getElementById('f-message')?.value || '';
+    d.plan = selMulti('chips-plan');
+  }
+}
+
+function selOne(containerId) {
+  const el = document.querySelector(`#${containerId} .chip.on-A, #${containerId} .chip.on-B`);
+  return el ? el.textContent.trim() : '';
+}
+function selMulti(containerId) {
+  return Array.from(document.querySelectorAll(`#${containerId} .chip.on-A, #${containerId} .chip.on-B`))
+    .map(c => c.textContent.trim());
+}
+function selScale(id) {
+  const el = document.querySelector(`#${id} .sc.on-A, #${id} .sc.on-B`);
+  return el ? (el.dataset.v || el.textContent.replace(/\n/g,' ').trim()) : '';
+}
+function selBody() {
+  return Array.from(document.querySelectorAll('.body-cell.on-A, .body-cell.on-B'))
+    .map(b => b.querySelector('.body-name')?.textContent.trim()).filter(Boolean);
+}
+
+// ── INTERACTIONS ──
+function oneChip(btn, groupId) {
+  const onCls = `on-${P}`;
+  document.querySelectorAll(`#${groupId} .chip`).forEach(c => c.classList.remove(onCls));
+  btn.classList.add(onCls);
+}
+function multiChip(btn) {
+  btn.classList.toggle(`on-${P}`);
+}
+function oneScale(btn, scaleId) {
+  document.querySelectorAll(`#${scaleId} .sc`).forEach(s => s.classList.remove('on-A','on-B'));
+  btn.classList.add(`on-${P}`);
+}
+function toggleBody(btn) {
+  btn.classList.toggle(`on-${P}`);
+}
+
+// ── DOTS & PROGRESS ──
+function updateDots() {
+  const d = D[P];
+  const cur = d.step;
+  const dotWrap = document.getElementById('step-dots');
+  dotWrap.innerHTML = '';
+  for (let i=1;i<=STEPS;i++) {
+    const dot = document.createElement('div');
+    if (i < cur) dot.className = `step-dot done-${P}`;
+    else if (i === cur) dot.className = `step-dot cur-${P}`;
+    else dot.className = 'step-dot';
+    dotWrap.appendChild(dot);
+  }
+}
+
+function updateProgress() {
+  const d = D[P];
+  const pct = Math.round(((d.step - 1) / STEPS) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('step-cur').textContent = Math.min(d.step, STEPS);
+}
+
+// ── DONE SCREEN ──
+function updateDone() {
+  const A = D.A.done, B = D.B.done;
+  document.getElementById('done-status-A').className = A ? 'done-partner-status status-done' : 'done-partner-status status-wait';
+  document.getElementById('done-status-A').textContent = A ? '✓ Tamamlandı' : '⏳ Bekleniyor';
+  document.getElementById('done-status-B').className = B ? 'done-partner-status status-done' : 'done-partner-status status-wait';
+  document.getElementById('done-status-B').textContent = B ? '✓ Tamamlandı' : '⏳ Bekleniyor';
+
+  const other = P === 'A' ? 'B' : 'A';
+  document.getElementById('done-title').textContent = `${names[P]} tamamladı! ✅`;
+  document.getElementById('done-sub').textContent = D[other].done
+    ? 'Her iki partner de tamamladı. Birlikte görüntüleyebilirsiniz!'
+    : `Şimdi ${names[other]} de kendi tarafını doldursun.`;
+  document.getElementById('switch-btn').textContent = `${names[other]} tarafına geç →`;
+}
+
+function switchToOther() {
+  const other = P === 'A' ? 'B' : 'A';
+  switchPartner(other);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── VIEW ──
+function setView(v) {
+  const isForm = v === 'form';
+  document.getElementById('view-form').style.display = isForm ? 'block' : 'none';
+  document.getElementById('view-summary').style.display = isForm ? 'none' : 'block';
+  document.getElementById('main-hero').style.display = isForm ? 'block' : 'none';
+
+  // Tab buttons
+  document.getElementById('vbtn-form').style.cssText = isForm
+    ? 'flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--A);background:var(--A-pale);color:var(--A);font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer'
+    : 'flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--ink-10);background:var(--parchment);color:var(--ink-60);font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer';
+  document.getElementById('vbtn-summary').style.cssText = !isForm
+    ? 'flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--A);background:var(--A-pale);color:var(--A);font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer'
+    : 'flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--ink-10);background:var(--parchment);color:var(--ink-60);font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer';
+
+  document.getElementById('nav-form').className = `nav-tab${isForm?' active':''}`;
+  document.getElementById('nav-summary').className = `nav-tab${!isForm?' active':''}`;
+
+  if (!isForm) { saveCurrentStep(); buildSummary(); updateAllNames(); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── SUMMARY ──
+function buildSummary() {
+  const A = D.A, B = D.B;
+  const v = (x) => Array.isArray(x) ? (x.length ? x.join(', ') : '—') : (x || '—');
+
+  // Event
+  document.getElementById('s-event').textContent = A.event || B.event || 'Olay henüz girilmedi';
+  document.getElementById('s-when').textContent = A.when || B.when || '';
+
+  // Sahne önü
+  document.getElementById('s-A-duygu').textContent = v(A.duygu);
+  document.getElementById('s-B-duygu').textContent = v(B.duygu);
+  document.getElementById('s-A-body').textContent = v(A.body);
+  document.getElementById('s-B-body').textContent = v(B.body);
+  document.getElementById('s-A-coping').textContent = v(A.coping);
+  document.getElementById('s-B-coping').textContent = v(B.coping);
+
+  // Döngü
+  if (A.coping && B.coping) {
+    document.getElementById('cycle-arrow').textContent = `${names.A}: ${A.coping} → ${names.B}: ${B.coping} → ${names.A}: …`;
+    document.getElementById('cycle-label').textContent = 'Birinin tepkisi diğerini tetikliyor. Bu döngü ortak düşmanınız.';
+  }
+
+  // Sahne arkası
+  document.getElementById('s-A-backmod').textContent = v(A.backmod);
+  document.getElementById('s-B-backmod').textContent = v(B.backmod);
+  document.getElementById('s-A-leg').textContent = v(A.leg);
+  document.getElementById('s-B-leg').textContent = v(B.leg);
+  document.getElementById('s-A-need').textContent = v(A.need);
+  document.getElementById('s-B-need').textContent = v(B.need);
+  document.getElementById('s-A-real').textContent = A.realNeed || 'Henüz doldurulmadı';
+  document.getElementById('s-B-real').textContent = B.realNeed || 'Henüz doldurulmadı';
+
+  // Geçmiş
+  document.getElementById('s-A-past').textContent = A.past || '—';
+  document.getElementById('s-B-past').textContent = B.past || '—';
+  document.getElementById('s-A-who').textContent = v(A.who);
+  document.getElementById('s-B-who').textContent = v(B.who);
+  document.getElementById('s-A-ratio').textContent = v(A.pastRatio);
+  document.getElementById('s-B-ratio').textContent = v(B.pastRatio);
+
+  // Sağlıklı Yetişkin
+  document.getElementById('s-A-healthy').textContent = A.healthy || 'Henüz doldurulmadı';
+  document.getElementById('s-B-healthy').textContent = B.healthy || 'Henüz doldurulmadı';
+  document.getElementById('s-A-message').textContent = A.message || 'Henüz doldurulmadı';
+  document.getElementById('s-B-message').textContent = B.message || 'Henüz doldurulmadı';
+}
+
+// ── CONFETTI ──
+function confetti() {
+  const w = document.getElementById('cw');
+  const cols = ['#1B3F7A','#2E5FA8','#8B1A1A','#B83232','#1A5C35','#7A5C00','#4A2570'];
+  for (let i=0;i<55;i++) {
+    const p = document.createElement('div');
+    const s = 5 + Math.random()*8;
+    const c = cols[Math.floor(Math.random()*cols.length)];
+    p.style.cssText = `position:absolute;left:${Math.random()*100}%;top:-10px;width:${s}px;height:${s}px;background:${c};border-radius:${Math.random()>.5?'50%':'3px'};animation:fall ${1.8+Math.random()*1.2}s ease-in ${Math.random()*0.5}s forwards;opacity:1`;
+    w.appendChild(p);
+    setTimeout(() => p.remove(), 3500);
+  }
+}
+
+// ── INIT ──
+recolor();
+updateDots();
+updateProgress();
+</script>
+</body>
+</html>
